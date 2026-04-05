@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HealthyBite Presentation</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="deck-shell">
+      <header class="deck-header">
+        <div>
+          <p class="header-label">HealthyBite project presentation</p>
+          <h1 class="header-title">HTML slide deck built from the current codebase</h1>
+        </div>
+        <div class="header-actions">
+          <p class="header-note">Edit content in <code>presentation/index.html</code></p>
+          <button id="fullscreen-toggle" class="ghost-button" type="button">Fullscreen</button>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </header>
+
+      <main class="stage" aria-live="polite">
+        <section class="slide inverse active" id="slide-1" data-title="Title">
+          <div class="slide-tag">Slide 01</div>
+          <div class="hero-panel">
+            <p class="eyebrow">HealthyBite | Full stack implementation review</p>
+            <h2 class="hero-title">AI-driven personalized meal planning platform</h2>
+            <p class="hero-copy">
+              This presentation covers the real implementation in the repository:
+              frontend stack, backend stack, data model, security flow, recommendation pipeline,
+              subscription flow, and the prototype modules already present in code.
+            </p>
+            <div class="metric-grid">
+              <article class="metric-card"><span class="metric-value">12</span><span class="metric-label">User pages</span></article>
+              <article class="metric-card"><span class="metric-value">9</span><span class="metric-label">API handlers</span></article>
+              <article class="metric-card"><span class="metric-value">4</span><span class="metric-label">Core tables</span></article>
+              <article class="metric-card"><span class="metric-value">2</span><span class="metric-label">Recommendation paths</span></article>
+            </div>
+          </div>
+          <div class="band-grid">
+            <article class="band-card">
+              <span class="band-label">One-line pitch</span>
+              <p>User logs in, completes a health profile, receives personalized meals, chooses a plan, and finishes a mock payment flow.</p>
+            </article>
+            <article class="band-card">
+              <span class="band-label">Snapshot analyzed</span>
+              <p>Current repository state reviewed on April 5, 2026.</p>
+            </article>
+            <article class="band-card">
+              <span class="band-label">Important nuance</span>
+              <p>Live recommendations use Groq. Gemini remains in prototype extension modules.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="slide" id="slide-2" data-title="Problem and scope">
+          <div class="slide-tag">Slide 02</div>
+          <div class="slide-header">
+            <p class="eyebrow">Why this project exists</p>
+            <h2>Problem statement and project scope</h2>
+          </div>
+          <div class="two-column">
+            <div class="card-stack">
+              <article class="card">
+                <h3>Core user problem</h3>
+                <ul>
+                  <li>Users struggle to turn health goals into practical daily meals.</li>
+                  <li>Generic meal plans ignore allergies, lifestyle, and regional taste.</li>
+                  <li>Manual planning is repetitive and difficult to sustain.</li>
+                </ul>
+              </article>
+              <article class="card">
+                <h3>HealthyBite solution</h3>
+                <ul>
+                  <li>Capture a structured health profile through a guided questionnaire.</li>
+                  <li>Generate personalized meals with an LLM or deterministic fallback engine.</li>
+                  <li>Convert recommendations into a subscription and order workflow.</li>
+                </ul>
+              </article>
+            </div>
+            <div class="card-stack">
+              <article class="card">
+                <h3>Already implemented</h3>
+                <ul>
+                  <li>Supabase authentication and protected routes.</li>
+                  <li>Persistent profiles, recommendations, subscriptions, and orders.</li>
+                  <li>Dashboard, questionnaire, recommendation, payment, and success pages.</li>
+                </ul>
+              </article>
+              <article class="card">
+                <h3>MVP boundary</h3>
+                <ul>
+                  <li>Payment is simulated, not connected to a gateway.</li>
+                  <li>Advanced AI modules are present but still marked as prototypes.</li>
+                  <li>The project is strong as an MVP, not fully production-hardened.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+          <div class="summary-strip">
+            <div><strong>Business angle:</strong> personalized nutrition plus subscription delivery.</div>
+            <div><strong>Technical angle:</strong> one Next.js codebase handles UI, APIs, auth integration, and persistence.</div>
+          </div>
+        </section>
+
+        <section class="slide" id="slide-3" data-title="Technology stack">
+          <div class="slide-tag">Slide 03</div>
+          <div class="slide-header">
+            <p class="eyebrow">Exact implementation stack</p>
+            <h2>Frontend, backend, data, AI, and tooling</h2>
+          </div>
+          <div class="card-grid five-up">
+            <article class="card">
+              <h3>Frontend</h3>
+              <ul>
+                <li>Next.js 15 App Router</li>
+                <li>React 18</li>
+                <li>TypeScript</li>
+                <li>Tailwind CSS</li>
+                <li><code>next-themes</code></li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Backend</h3>
+              <ul>
+                <li>Next.js route handlers</li>
+                <li>Middleware-based protection</li>
+                <li>Zod validation</li>
+                <li>Shared API helpers</li>
+                <li>Structured logging</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Data platform</h3>
+              <ul>
+                <li>Supabase Auth</li>
+                <li>Supabase SSR helpers</li>
+                <li>Postgres tables</li>
+                <li>Row Level Security</li>
+                <li>Browser and server clients</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>AI layer</h3>
+              <ul>
+                <li>Current live path: Groq SDK</li>
+                <li><code>llama-3.3-70b-versatile</code></li>
+                <li>Prototype path: Gemini 1.5 Flash</li>
+                <li>Rule-based local fallback</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Quality</h3>
+              <ul>
+                <li>Vitest</li>
+                <li>ESLint</li>
+                <li>Type-checking</li>
+                <li>GitHub Actions CI</li>
+                <li>NPM task automation</li>
+              </ul>
+            </article>
+          </div>
+          <article class="callout">
+            <h3>Implementation note</h3>
+            <p>The correct provider answer is: Groq for the current live recommendation flow, Gemini for prototype meal-plan, recipe, and shopping-list modules.</p>
+          </article>
+        </section>
+
+        <section class="slide" id="slide-4" data-title="Architecture">
+          <div class="slide-tag">Slide 04</div>
+          <div class="slide-header">
+            <p class="eyebrow">System design</p>
+            <h2>End-to-end architecture and data flow</h2>
+          </div>
+          <div class="architecture-stack">
+            <div class="layer">
+              <span class="layer-label">Client layer</span>
+              <p>Landing, auth, dashboard, questionnaire, recommendations, meal detail, meal plan, subscriptions, payment, and success pages.</p>
+            </div>
+            <div class="flow-arrow">Browser interactions and route navigation</div>
+            <div class="layer">
+              <span class="layer-label">Application layer</span>
+              <p>Next.js App Router pages, shared components, providers, and client-side fetch calls.</p>
+            </div>
+            <div class="flow-arrow">GET and POST requests</div>
+            <div class="layer">
+              <span class="layer-label">API layer</span>
+              <p><code>/api/profile</code>, <code>/api/recommendations</code>, <code>/api/subscription</code>, auth routes, health route, and prototype AI routes.</p>
+            </div>
+            <div class="flow-arrow">Server calls to services and data</div>
+            <div class="layer split">
+              <div>
+                <span class="layer-label">Persistence</span>
+                <p>Supabase Auth, Postgres tables, Row Level Security, and session cookies.</p>
+              </div>
+              <div>
+                <span class="layer-label">AI services</span>
+                <p>Groq for live recommendations, Gemini for prototype services, and local fallback logic.</p>
+              </div>
+            </div>
+          </div>
+          <div class="journey-strip">
+            <span>Register or login</span>
+            <span>Complete profile</span>
+            <span>Generate meals</span>
+            <span>Select plan</span>
+            <span>Mock payment</span>
+            <span>Persist order</span>
+          </div>
+        </section>
+
+        <section class="slide" id="slide-5" data-title="Auth and database">
+          <div class="slide-tag">Slide 05</div>
+          <div class="slide-header">
+            <p class="eyebrow">State, security, and persistence</p>
+            <h2>Authentication flow, database schema, and access control</h2>
+          </div>
+          <div class="two-column">
+            <article class="card tall-card">
+              <h3>Authentication sequence</h3>
+              <div class="sequence-list">
+                <div class="sequence-step">
+                  <span class="step-number">1</span>
+                  <p>Login and registration pages call the Supabase browser client to sign users in or up.</p>
+                </div>
+                <div class="sequence-step">
+                  <span class="step-number">2</span>
+                  <p>Supabase creates a session and the auth callback route can exchange an auth code for a server session.</p>
+                </div>
+                <div class="sequence-step">
+                  <span class="step-number">3</span>
+                  <p>Middleware refreshes the session, applies security headers, and blocks protected routes for anonymous users.</p>
+                </div>
+                <div class="sequence-step">
+                  <span class="step-number">4</span>
+                  <p>Route handlers call <code>supabase.auth.getUser()</code> before reading or writing application data.</p>
+                </div>
+                <div class="sequence-step">
+                  <span class="step-number">5</span>
+                  <p>Row Level Security ensures each user only sees and updates their own rows.</p>
+                </div>
+              </div>
+              <div class="mini-note">
+                Matching <code>/api/auth/login</code> and <code>/api/auth/register</code> handlers also exist,
+                but the current UI pages authenticate directly with the Supabase client.
+              </div>
+            </article>
+            <article class="card tall-card">
+              <h3>Database model</h3>
+              <div class="schema-diagram">
+                <div class="schema-box">auth.users</div>
+                <div class="schema-link">1 to 1</div>
+                <div class="schema-box">health_profiles</div>
+                <div class="schema-link">1 to many</div>
+                <div class="schema-box">recommendations</div>
+                <div class="schema-link">1 to 1</div>
+                <div class="schema-box">subscriptions</div>
+                <div class="schema-link">1 to many</div>
+                <div class="schema-box">orders</div>
+              </div>
+              <ul class="tight-list">
+                <li><code>health_profiles</code>: questionnaire answers and region.</li>
+                <li><code>recommendations</code>: meals JSON, insights JSON, and source.</li>
+                <li><code>subscriptions</code>: chosen plan, price, status, and dates.</li>
+                <li><code>orders</code>: order ID, amount, currency, plan, and status.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="summary-strip">
+            <div><strong>Security headers:</strong> frame protection, content type hardening, referrer policy, HSTS, XSS protection, and permissions policy.</div>
+            <div><strong>Protected routes:</strong> dashboard, recommendations, meal-plan, meal pages, questionnaire, and payment.</div>
+          </div>
+        </section>
+
+        <section class="slide" id="slide-6" data-title="Frontend structure">
+          <div class="slide-tag">Slide 06</div>
+          <div class="slide-header">
+            <p class="eyebrow">Client-side experience</p>
+            <h2>Frontend page structure and reusable UI architecture</h2>
+          </div>
+          <div class="two-column">
+            <article class="card">
+              <h3>Route map</h3>
+              <div class="route-map">
+                <div>
+                  <span class="route-group">Entry and auth</span>
+                  <ul>
+                    <li><code>/</code></li>
+                    <li><code>/register</code></li>
+                    <li><code>/login</code></li>
+                    <li><code>/forgot-password</code></li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="route-group">Core product flow</span>
+                  <ul>
+                    <li><code>/dashboard</code></li>
+                    <li><code>/questionnaire</code></li>
+                    <li><code>/recommendations</code></li>
+                    <li><code>/meal/[id]</code></li>
+                    <li><code>/meal-plan</code></li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="route-group">Commerce flow</span>
+                  <ul>
+                    <li><code>/subscriptions</code></li>
+                    <li><code>/payment</code></li>
+                    <li><code>/payment/success</code></li>
+                  </ul>
+                </div>
+              </div>
+            </article>
+            <article class="card">
+              <h3>Shared frontend building blocks</h3>
+              <ul>
+                <li><code>RootLayout</code> wraps ThemeProvider, AuthProvider, ToastProvider, Header, and Footer.</li>
+                <li><code>Header</code> adapts navigation based on auth state and supports mobile menus.</li>
+                <li><code>Dashboard</code> computes BMI locally and renders macro rings plus profile and subscription summaries.</li>
+                <li><code>Recommendations</code> uses loading skeletons, regeneration, and cached fetch behavior.</li>
+                <li><code>Meal detail</code> reuses stored recommendations to build a richer detail view.</li>
+                <li><code>Meal plan</code> creates a weekly schedule from recommended meals and supports swaps.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="summary-strip">
+            <div><strong>Styling:</strong> utility-first Tailwind CSS with responsive layouts, transitions, and theme support.</div>
+            <div><strong>State:</strong> mostly local React state plus backend persistence through route handlers and Supabase.</div>
+          </div>
+        </section>
+
+        <section class="slide" id="slide-7" data-title="Questionnaire flow">
+          <div class="slide-tag">Slide 07</div>
+          <div class="slide-header">
+            <p class="eyebrow">Profile acquisition</p>
+            <h2>How the questionnaire captures and stores personalization data</h2>
+          </div>
+          <div class="card-grid four-up">
+            <article class="card">
+              <h3>Step 1</h3>
+              <p class="card-subtitle">Basic information</p>
+              <ul>
+                <li>Age</li>
+                <li>Gender</li>
+                <li>Height</li>
+                <li>Weight</li>
+                <li>Location or region</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Step 2</h3>
+              <p class="card-subtitle">Lifestyle and goals</p>
+              <ul>
+                <li>Activity level</li>
+                <li>Health goal</li>
+                <li>Meals per day</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Step 3</h3>
+              <p class="card-subtitle">Dietary inputs</p>
+              <ul>
+                <li>Diet preference</li>
+                <li>Allergies</li>
+                <li>Medical conditions</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Step 4</h3>
+              <p class="card-subtitle">Preference constraints</p>
+              <ul>
+                <li>Budget</li>
+                <li>Cooking preference</li>
+              </ul>
+            </article>
+          </div>
+          <div class="pipeline-row">
+            <div class="pipeline-node">Client validation per step</div>
+            <div class="pipeline-arrow">-></div>
+            <div class="pipeline-node">POST <code>/api/profile</code></div>
+            <div class="pipeline-arrow">-></div>
+            <div class="pipeline-node">Zod schema validation</div>
+            <div class="pipeline-arrow">-></div>
+            <div class="pipeline-node">Field mapping to DB columns</div>
+            <div class="pipeline-arrow">-></div>
+            <div class="pipeline-node">Upsert into <code>health_profiles</code></div>
+          </div>
+          <article class="callout">
+            <h3>Validation details worth mentioning</h3>
+            <p>Age must be 10 to 120. Height must be 100 to 250 cm. Weight must be 30 to 300 kg. Location matters because it later biases recommendations toward regional cuisine.</p>
+          </article>
+        </section>
+
+        <section class="slide" id="slide-8" data-title="Recommendation workflow">
+          <div class="slide-tag">Slide 08</div>
+          <div class="slide-header">
+            <p class="eyebrow">Core intelligence path</p>
+            <h2>How recommendations are generated from stored health data</h2>
+          </div>
+          <div class="sequence-grid">
+            <article class="card">
+              <span class="step-kicker">01</span>
+              <h3>Load existing result</h3>
+              <p>The recommendations page first calls <code>GET /api/recommendations</code> to fetch the latest stored record.</p>
+            </article>
+            <article class="card">
+              <span class="step-kicker">02</span>
+              <h3>Generate if needed</h3>
+              <p>If no valid recommendation exists, or a stale fallback result should be refreshed, the page calls <code>POST /api/recommendations</code>.</p>
+            </article>
+            <article class="card">
+              <span class="step-kicker">03</span>
+              <h3>Backend guards</h3>
+              <p>The route checks authentication, applies in-memory rate limiting, and loads the user profile from <code>health_profiles</code>.</p>
+            </article>
+            <article class="card">
+              <span class="step-kicker">04</span>
+              <h3>Profile enrichment</h3>
+              <p>The API maps database columns back into a shared <code>HealthProfile</code> object and calculates BMI context.</p>
+            </article>
+            <article class="card">
+              <span class="step-kicker">05</span>
+              <h3>LLM path</h3>
+              <p>The Groq service builds a strict JSON prompt with age, BMI, goal, diet, allergies, activity, budget, cooking style, and location.</p>
+            </article>
+            <article class="card">
+              <span class="step-kicker">06</span>
+              <h3>Persist and render</h3>
+              <p>The API stores meals, insights, and the source in <code>recommendations</code>, then the page renders cards and health insights.</p>
+            </article>
+          </div>
+          <div class="summary-strip">
+            <div><strong>Rate limit:</strong> 20 recommendation requests per minute per IP with periodic cleanup.</div>
+            <div><strong>Stored response:</strong> <code>meals</code>, <code>insights</code>, <code>source</code>, and <code>created_at</code>.</div>
+          </div>
+        </section>
+
+        <section class="slide" id="slide-9" data-title="Fallback logic">
+          <div class="slide-tag">Slide 09</div>
+          <div class="slide-header">
+            <p class="eyebrow">Deterministic personalization</p>
+            <h2>Fallback engine, filtering logic, and BMI analysis</h2>
+          </div>
+          <div class="two-column">
+            <article class="card tall-card">
+              <h3>Fallback recommendation algorithm</h3>
+              <pre class="code-block">mealPool = regionalMeals[location] + generalMealDatabase
+filter by dietaryPreference
+refine by healthGoal
+adjust by activityLevel calorie range
+remove allergen matches from name and description
+score by goal, preference, and activity fit
+take top 5
+supplement if list is still too short</pre>
+              <ul class="tight-list">
+                <li>Regional meal pools exist for Tamil Nadu, Kerala, Karnataka, Delhi, Punjab, Gujarat, Bengal, and more.</li>
+                <li>The engine supports vegan, vegetarian, pescatarian, keto, paleo, and non-vegetarian logic.</li>
+                <li>Allergen filtering checks dairy, gluten, nuts, seafood, egg, and soy patterns.</li>
+              </ul>
+            </article>
+            <article class="card tall-card">
+              <h3>BMI and insight generation</h3>
+              <div class="formula-card">
+                <p class="formula-label">BMI formula</p>
+                <p class="formula-value">BMI = weight in kg / (height in meters x height in meters)</p>
+              </div>
+              <div class="mini-grid">
+                <div class="mini-box"><strong>&lt; 18.5</strong><span>Underweight</span></div>
+                <div class="mini-box"><strong>18.5 - 24.9</strong><span>Normal weight</span></div>
+                <div class="mini-box"><strong>25 - 29.9</strong><span>Overweight</span></div>
+                <div class="mini-box"><strong>30+</strong><span>Obese</span></div>
+              </div>
+              <ul class="tight-list">
+                <li>The LLM and fallback paths both return BMI, BMI category, health tips, nutritional focus, and a rationale.</li>
+                <li>If the LLM fails or no API key exists, the API still returns a complete payload with <code>usedFallback: true</code>.</li>
+                <li>This guarantees a useful recommendation response instead of a blank state.</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="slide" id="slide-10" data-title="Subscription and payment">
+          <div class="slide-tag">Slide 10</div>
+          <div class="slide-header">
+            <p class="eyebrow">Commercial workflow</p>
+            <h2>How plan selection, payment simulation, and order creation work</h2>
+          </div>
+          <div class="pipeline-row">
+            <div class="pipeline-node">User selects weekly, monthly, or quarterly plan</div>
+            <div class="pipeline-arrow">-></div>
+            <div class="pipeline-node">Router sends plan to <code>/payment</code></div>
+            <div class="pipeline-arrow">-></div>
+            <div class="pipeline-node">Client validates and formats card fields</div>
+            <div class="pipeline-arrow">-></div>
+            <div class="pipeline-node">POST <code>/api/subscription</code></div>
+            <div class="pipeline-arrow">-></div>
+            <div class="pipeline-node">Upsert subscription and insert order</div>
+            <div class="pipeline-arrow">-></div>
+            <div class="pipeline-node">Success page reads latest order</div>
+          </div>
+          <div class="two-column">
+            <article class="card">
+              <h3>Plans implemented in the UI</h3>
+              <ul>
+                <li>Weekly plan: INR 4,100</li>
+                <li>Monthly plan: INR 14,900 with a savings badge</li>
+                <li>Quarterly plan: INR 41,500 with a higher savings badge</li>
+                <li>Currency formatting uses <code>Intl.NumberFormat('en-IN')</code>.</li>
+              </ul>
+            </article>
+            <article class="card">
+              <h3>Backend actions in <code>/api/subscription</code></h3>
+              <ul>
+                <li>Validates payload with Zod.</li>
+                <li>Calculates end date from plan duration.</li>
+                <li>Upserts the user subscription row.</li>
+                <li>Creates an order with an ID beginning with <code>HB</code>.</li>
+                <li>Stores amount, currency, plan, and completed status.</li>
+              </ul>
+            </article>
+          </div>
+          <article class="callout">
+            <h3>Important limitation</h3>
+            <p>The payment page is intentionally demo-only. It simulates checkout but does not call a real gateway such as Stripe or Razorpay.</p>
+          </article>
+        </section>
+
+        <section class="slide" id="slide-11" data-title="Prototype modules and quality">
+          <div class="slide-tag">Slide 11</div>
+          <div class="slide-header">
+            <p class="eyebrow">What else exists in the repo</p>
+            <h2>Prototype AI extensions and engineering quality controls</h2>
+          </div>
+          <div class="two-column">
+            <article class="card tall-card">
+              <h3>Prototype extension modules</h3>
+              <ul>
+                <li><code>/meal-plan</code> builds a weekly plan from stored recommendations and supports meal swapping.</li>
+                <li><code>/api/meal-plan</code> calls <code>geminiMealPlannerService</code> for a 7-day AI-generated plan.</li>
+                <li><code>/api/recipes</code> calls <code>geminiRecipeService</code> for a structured recipe.</li>
+                <li><code>/api/shopping-list</code> calls <code>geminiShoppingListService</code> for grocery items and cost estimates.</li>
+                <li>These services fall back to templates when Gemini is unavailable.</li>
+              </ul>
+              <div class="status-grid">
+                <div class="mini-box"><strong>70%</strong><span>Meal plan prototype</span></div>
+                <div class="mini-box"><strong>60%</strong><span>Recipe prototype</span></div>
+                <div class="mini-box"><strong>65%</strong><span>Shopping list prototype</span></div>
+              </div>
+            </article>
+            <article class="card tall-card">
+              <h3>Quality and operational practices</h3>
+              <ul>
+                <li>Vitest configuration exists and includes LLM service tests.</li>
+                <li>CI runs lint, typecheck, tests, build, and an audit step.</li>
+                <li>Shared logger emits structured JSON logs from route handlers.</li>
+                <li>API helper functions keep success and error responses consistent.</li>
+                <li>Middleware centralizes route protection and security headers.</li>
+                <li>The recommendation route has a lightweight in-memory rate limiter.</li>
+              </ul>
+              <div class="mini-note">
+                Consistency note: some UI copy and older docs still say Gemini for the main recommendation flow,
+                but the current live implementation has already switched that core path to Groq.
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="slide inverse" id="slide-12" data-title="Status and roadmap">
+          <div class="slide-tag">Slide 12</div>
+          <div class="slide-header">
+            <p class="eyebrow">Closing view</p>
+            <h2>Current status, limitations, and how to present it confidently</h2>
+          </div>
+          <div class="card-grid three-up">
+            <article class="card inverted-card">
+              <h3>Strengths</h3>
+              <ul>
+                <li>Single full-stack Next.js architecture.</li>
+                <li>Real auth and real database persistence.</li>
+                <li>Regional and goal-aware personalization.</li>
+                <li>AI plus fallback prevents empty results.</li>
+                <li>Protected routes, RLS, and CI are already in place.</li>
+              </ul>
+            </article>
+            <article class="card inverted-card">
+              <h3>Current limitations</h3>
+              <ul>
+                <li>Payment is simulated.</li>
+                <li>Rate limiting is in-memory, not distributed.</li>
+                <li>Prototype routes are not fully production-hardened.</li>
+                <li>Provider naming across docs and UI needs alignment.</li>
+                <li>No admin panel, analytics, or advanced observability yet.</li>
+              </ul>
+            </article>
+            <article class="card inverted-card">
+              <h3>Recommended talk track</h3>
+              <ul>
+                <li>Start with the user problem and the one-line system flow.</li>
+                <li>Explain the stack next: Next.js, Supabase, Groq, Tailwind, TypeScript.</li>
+                <li>Then walk through auth, profile capture, recommendations, and payment.</li>
+                <li>End by showing what is complete versus still prototype stage.</li>
+                <li>Be explicit that this is a strong MVP with a clear production path.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="band-grid">
+            <article class="band-card">
+              <span class="band-label">Best live demo order</span>
+              <p>Login -> Dashboard -> Questionnaire -> Recommendations -> Meal detail -> Subscriptions -> Payment -> Success</p>
+            </article>
+            <article class="band-card">
+              <span class="band-label">Closing line</span>
+              <p>HealthyBite demonstrates full-stack product thinking, AI integration, database-backed workflows, and a realistic roadmap to production.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="deck-controls">
+        <button id="prev-button" class="control-button" type="button" aria-label="Previous slide">Previous</button>
+        <div class="control-status">
+          <span id="slide-counter">1 / 12</span>
+          <span id="slide-title">Title</span>
+        </div>
+        <button id="next-button" class="control-button" type="button" aria-label="Next slide">Next</button>
+      </footer>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
